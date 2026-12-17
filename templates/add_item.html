@@ -1,0 +1,113 @@
+{% extends "layout.html" %}
+
+{% block title %}
+Add Item
+{% endblock %}
+
+{% block content%}
+
+<h1>Add Item</h1>
+
+<form action="/add" method="post">
+
+    <div class="mb-3">
+
+        <label class="form-label">
+            Item Name
+        </label>
+
+        <input
+            class="form-control"
+            type="text"
+            name="name"
+            placeholder="Milk">
+
+    </div>
+
+    <div class="mb-3">
+
+        <label class="form-label">
+            Category
+        </label>
+
+        <select class="form-select" name="category">
+
+            <option>Food</option>
+            <option>Baby</option>
+            <option>Cleaning</option>
+            <option>Cosmetics</option>
+            <option>Medicine</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+
+        <label class = "form-label">
+            Location
+        </label>
+
+        <select class="form-select" name="location" required>
+
+            <option value="" selected disabled>
+                Select location
+            </option>
+
+            <option value="Fridge">
+                Fridge
+            </option>
+
+            <option value="Freezer">
+                Freezer
+            </option>
+
+            <option value="Pantry">
+                Pantry
+            </option>
+
+            <option value="Bathroom">
+                Bathroom
+            </option>
+
+            <option value="Kitchen">
+                Kitchen
+            </option>
+
+            <option value="Other">
+                Other
+            </option>
+
+        </select>
+
+    </div>
+
+    <div class="mb-3">
+
+        <label class="form-label">
+            Quantity
+        </label>
+
+        <input
+        class="form-control"
+        type="number"
+        name="quantity">
+
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">
+            Expiry Date
+        </label>
+
+        <input
+            type="date"
+            class="form-control"
+            name="expiry_date">
+    </div>
+
+    <button class="btn btn-success">
+        Save Item
+    </button>
+
+</form>
+
+{% endblock %}

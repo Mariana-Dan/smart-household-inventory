@@ -1,0 +1,133 @@
+{% extends "layout.html" %}
+
+{% block title %}
+Edit Item
+{% endblock %}
+
+{% block content %}
+
+<h1>Edit Item</h1>
+
+<form action="/edit/{{ item.id }}" method="post">
+
+    <div class="mb-3">
+
+        <label class="form-label">
+            Item Name
+        </label>
+
+        <input
+            class="form-control"
+            type="text"
+            name="name"
+            value="{{ item.name }}">
+
+    </div>
+
+    <div class="mb-3">
+
+        <label class="form-label">
+            Category
+        </label>
+
+        <select class="form-select" name="category">
+
+            <option value="Food"
+                {% if item.category == "Food" %}selected{% endif %}>
+                Food
+            </option>
+
+            <option value="Baby"
+                {% if item.category == "Baby" %}selected{% endif %}>
+                Baby
+            </option>
+
+            <option value="Cleaning"
+                {% if item.category == "Cleaning" %}selected{% endif %}>
+                Cleaning
+            </option>
+
+            <option value="Cosmetics"
+                {% if item.category == "Cosmetics" %}selected{% endif %}>
+                Cosmetics
+            </option>
+
+            <option value="Medicine"
+                {% if item.category == "Medicine" %}selected{% endif %}>
+                Medicine
+            </option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+
+        <label class = "form-label">
+            Location
+        </label>
+
+        <select class="form-select" name="location">
+
+            <option value="Fridge"
+                {% if item.location == "Fridge" %}selected{% endif %}>
+                Fridge
+            </option>
+
+            <option value="Pantry"
+                {% if item.location == "Pantry" %}selected{% endif %}>
+                Pantry
+            </option>
+
+            <option value="Bathroom"
+                {% if item.location == "Bathroom" %}selected{% endif %}>
+                Bathroom
+            </option>
+
+            <option value="Kitchen"
+                {% if item.location == "Kitchen" %}selected{% endif %}>
+                Kitchen
+            </option>
+
+             <option value="Other"
+                {% if item.location == "Other" %}selected{% endif %}>
+                Other
+            </option>
+
+        </select>
+
+    </div>
+
+    <div class="mb-3">
+
+        <label class="form-label">
+            Quantity
+        </label>
+
+        <input
+        class="form-control"
+        type="number"
+        name="quantity"
+        value="{{ item.quantity }}">
+
+    </div>
+
+    <div class="mb-3">
+
+        <label class="form-label">
+          Expiry Date
+        </label>
+
+        <input
+            class="form-control"
+            type="date"
+            name="expiry_date"
+            value="{{ item.expiry_date or '' }}">
+
+    </div>
+
+    <button class="btn btn-success">
+        Save Changes
+    </button>
+
+</form>
+
+{% endblock %}

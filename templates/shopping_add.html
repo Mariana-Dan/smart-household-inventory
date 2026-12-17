@@ -1,0 +1,58 @@
+{% extends "layout.html" %}
+
+{% block title %}
+Add Shopping Item
+{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2>Add Item to Shopping List</h2>
+
+    <form action="/shopping/add" method="post">
+
+        <div class="mb-3">
+            <label class="form-label">Item name</label>
+            <input
+                class="form-control"
+                type="text"
+                name="item_name"
+                required>
+        </div>
+
+        <div class="mb-3">
+
+        <label class="form-label">
+            Category
+        </label>
+
+        <select class="form-select" name="category">
+
+            <option>Food</option>
+            <option>Baby</option>
+            <option>Cleaning</option>
+            <option>Cosmetics</option>
+            <option>Medicine</option>
+        </select>
+    </div>
+
+        <div class="mb-3">
+            <label class="form-label">Quantity</label>
+            <input
+                class="form-control"
+                type="number"
+                name="quantity"
+                value="1"
+                min="1">
+        </div>
+
+        <button class="btn btn-success">
+            Add Item
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

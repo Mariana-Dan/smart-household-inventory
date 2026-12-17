@@ -1,0 +1,478 @@
+{% extends "layout.html" %}
+
+{% block title %}
+Home
+{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <h1 class="text-success">
+                Welcome, {{ username }} 👋
+            </h1>
+
+            <p class="text-muted">
+                Manage your household items easily.
+            </p>
+        </div>
+
+    </div>
+
+    <div class="card shadow">
+
+        <div class="card-header bg-success text-white">
+            <h4 class="mb-0">
+                My Inventory
+            </h4>
+        </div>
+
+    <div class="row mb-4">
+        <div class="col-md-6">
+        <div class="card shadow-sm h-100 text-center">
+            <div class="card-body">
+                <div style="font-size:2rem;">📦</div>
+                <h5>Total Items</h5>
+                <h2>{{ total_items }}</h2>
+                <a href="{{ url_for('add') }}" class="btn btn-success mt-3">
+                    Add Item
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card shadow-sm h-100 text-center">
+            <div class="card-body">
+                <div style="font-size:2rem;">🛒</div>
+                <h5>Shopping List</h5>
+                <h2>{{ shopping_count }}</h2>
+
+                <a href="{{ url_for('shopping') }}"
+                   class="btn btn-success mt-3">
+                    Open Shopping List
+                </a>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+    <div class="card-body">
+
+        <form method="GET" action="{{ url_for('index') }}">
+
+            <div class="row align-items-end mt-3 mb-2">
+
+                <!-- Search -->
+                <div class="col-md-12">
+
+                    <label class="form-label fw-bold">
+                        Search
+                    </label>
+
+                    <input
+                        type="text"
+                        class="form-control"
+                        name="search"
+                        placeholder="Search by item name..."
+                        value="{{ search }}">
+
+                </div>
+
+            <div class="row mt-3">
+
+                <!-- Category -->
+                <div class="col-md-4">
+
+                    <label class="form-label fw-bold">
+                        Category
+                    </label>
+
+                    <select class="form-select" name="category">
+
+                        <option value="">All Categories</option>
+
+                        <option value="Food"
+                            {% if category == "Food" %}selected{% endif %}>
+                            Food
+                        </option>
+
+                        <option value="Baby"
+                            {% if category == "Baby" %}selected{% endif %}>
+                            Baby
+                        </option>
+
+                        <option value="Cleaning"
+                            {% if category == "Cleaning" %}selected{% endif %}>
+                            Cleaning
+                        </option>
+
+                        <option value="Cosmetics"
+                            {% if category == "Cosmetics" %}selected{% endif %}>
+                            Cosmetics
+                        </option>
+
+                        <option value="Medicine"
+                            {% if category == "Medicine" %}selected{% endif %}>
+                            Medicine
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <!-- Location -->
+                <div class="col-md-4">
+
+                    <label class="form-label fw-bold">
+                        Location
+                    </label>
+
+                    <select class="form-select" name="location">
+
+                        <option value="">All Locations</option>
+
+                        <option value="Fridge"
+                            {% if location == "Fridge" %}selected{% endif %}>
+                            Fridge
+                        </option>
+
+                        <option value="Pantry"
+                            {% if location == "Pantry" %}selected{% endif %}>
+                            Pantry
+                        </option>
+
+                        <option value="Kitchen"
+                            {% if location == "Kitchen" %}selected{% endif %}>
+                            Kitchen
+                        </option>
+
+                        <option value="Bathroom"
+                            {% if location == "Bathroom" %}selected{% endif %}>
+                            Bathroom
+                        </option>
+
+                        <option value="Other"
+                            {% if location == "Other" %}selected{% endif %}>
+                            Other
+                        </option>
+
+                    </select>
+
+                    </div>
+
+                    <div class="col-md-4">
+
+                        <label class="form-label fw-bold">
+                            Sort by
+                        </label>
+
+                        <select class="form-select" name="sort">
+
+                            <option value="newest"
+                            {% if sort == "newest" %}selected{% endif %}>
+                                Newest first
+                            </option>
+
+                            <option value="oldest"
+                            {% if sort == "oldest" %}selected{% endif %}>
+                                Oldest first
+                            </option>
+
+                            <option value="name"
+                            {% if sort == "name" %}selected{% endif %}>
+                                Name (A–Z)
+                            </option>
+
+                            <option value="expiry"
+                            {% if sort == "expiry" %}selected{% endif %}>
+                                Expiry date
+                            </option>
+
+                            <option value="quantity"
+                            {% if sort == "quantity" %}selected{% endif %}>
+                                Quantity
+                            </option>
+
+                            </select>
+
+
+                        <div class="d-flex justify-content-end gap-2 mt-2">
+
+                             <button
+                                type="submit"
+                                class="btn btn-success"
+                            >
+                                Apply
+                            </button>
+
+                            <a
+                            href="{{ url_for('index') }}"
+                            class="btn btn-outline-secondary"
+                            >
+                                Clear
+                            </a>
+
+                        </div>
+
+                    </div>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% if expired_items > 0 or expiring_items > 0 %}
+
+<div class="card shadow border-0 mb-2 mt-2">
+
+    <div class="card-body">
+
+        <h5 class="mb-3">
+            ⚠️ Inventory Status
+        </h5>
+
+        {% if expired_items > 0 %}
+            <p class="mb-1 text-danger">
+                <strong> 🔴 {{ expired_items }}</strong>
+                product(s) have expired.
+            </p>
+        {% endif %}
+
+        {% if expiring_items > 0 %}
+            <p class="mb-3 text-warning">
+                <strong> 🟡 {{ expiring_items }}</strong>
+                product(s) will expire within the next 3 days.
+            </p>
+
+        {% endif %}
+
+
+    </div>
+
+</div>
+
+{% endif %}
+
+        <div class="card-body">
+
+            {% if items %}
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle mb-0">
+
+                    <thead class="table-success">
+
+                        <tr>
+                            <th>Name</th>
+                            <th>Category</th>
+                            <th>Location</th>
+                            <th class="text-center">Quantity</th>
+                            <th class="text-nowrap">Expiry Date</th>
+                            <th>Status</th>
+                            <th class="text-center">Actions</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for item in items %}
+
+                        <tr
+                            {% if item.status == "expired" %}
+                                class="table-danger"
+                            {% elif item.status == "soon" %}
+                                class="table-warning"
+                            {% endif %}
+                        >
+
+                            <td>{{ item.name }}</td>
+
+                            <td>
+                                <span class="badge bg-success">
+                                {{ item.category }}
+                                </span>
+
+                            </td>
+
+                            <td>{{ item.location }}</td>
+
+                            <td class="text-center">
+                                <span class="badge bg-secondary">
+                                {{ item.quantity }}
+                                </span>
+                            </td>
+
+                            <td>
+                            {% if item.status == "expired" %}
+
+                                <span class="badge bg-danger">
+                                    {{ item.expiry_date }}
+                                </span>
+
+                            {% elif item.status == "soon" %}
+
+                                <span class="badge bg-warning text-dark">
+                                    {{ item.expiry_date }}
+                                </span>
+
+                            {% elif item.status == "fresh" %}
+
+                                <span class="badge bg-success">
+                                    {{ item.expiry_date }}
+                                </span>
+
+                            {% else %}
+
+                                <span class="text-muted">
+                                    No date
+                                </span>
+
+                            {% endif %}
+
+                            </td>
+
+                            <td>
+                                {% if item.status == "expired" %}
+
+                                    <span class="badge bg-danger">
+                                        Expired
+                                    </span>
+
+                                {% elif item.status == "soon" %}
+
+                                {% if item.days_left == 0 %}
+
+                                    <span class="badge bg-warning text-dark">
+                                        Today
+                                    </span>
+
+                                {% elif item.days_left == 1 %}
+
+                                    <span class="badge bg-warning text-dark">
+                                        Tomorrow
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="badge bg-warning text-dark">
+                                        {{ item.days_left }} days left
+                                    </span>
+
+                                {% endif %}
+
+                                {% elif item.status == "fresh" %}
+
+                                    <span class="badge bg-success">
+                                        {{ item.days_left }} days left
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="text-muted">
+                                        No expiry
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                            <td class="text-center text-nowrap">
+
+                                <a href="{{ url_for('edit', item_id=item.id)}}"
+                                class="btn btn-warning btn-sm">
+                                    <i class="bi bi-pencil"></i>
+                                </a>
+
+                                <form action="{{ url_for('delete', item_id=item.id) }}"
+                                method="POST"
+                                class="d-inline">
+
+                                    <button
+                                        type="submit"
+                                        class="btn btn-danger btn-sm"
+                                        onclick="return confirm('Delete this item')">
+
+                                        <i class="bi bi-trash"></i>
+
+                                    </button>
+
+                                    <a href="{{ url_for('add_to_shopping', item_id=item.id) }}"
+                                        class="btn btn-primary btn-sm"
+                                        title="Add to Shopping List">
+                                        🛒
+                                    </a>
+
+                                </form>
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            {% else %}
+
+            <div class="text-center p-4">
+
+                {% if total_items == 0 %}
+
+                <h5>
+                    Your inventory is empty.
+                </h5>
+
+                <p class="text-muted">
+                    Add your first household item.
+                </p>
+                <br><br>
+
+                <a href="/add" class="btn btn-success">
+                    Add your first item
+                </a>
+
+            {% else %}
+
+            <h5>
+                🔎 No items found
+            </h5>
+
+            <p class="text-muted">
+                No items match your current search or filters.
+            </p>
+
+            <a 
+                href="{{ url_for('index') }}"
+                class="btn btn-outline-secondary"
+                >
+                    Clear Filters
+            </a>
+
+            {% endif %}
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+</div>
+
+{% endblock %}

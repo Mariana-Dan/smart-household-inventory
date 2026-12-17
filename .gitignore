@@ -1,0 +1,24 @@
+
+# Virtual environments
+.venv/
+.venv-*/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Pytest
+.pytest_cache/
+
+# Coverage reports
+.coverage
+.coverage.*
+htmlcov/
+
+# Local databases
+inventory.db
+test.db
+
+# Flask sessions
+instance/
+flask_session/

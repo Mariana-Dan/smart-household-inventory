@@ -1,0 +1,104 @@
+{% extends "layout.html" %}
+
+{% block title %}
+Edit Shopping Item
+{% endblock %}
+
+{% block content %}
+
+<h1 class="mb-4">Edit Shopping Item</h1>
+
+<form action="/edit-shopping/{{ item.id }}" method="post">
+
+    <div class="mb-3">
+
+        <label class="form-label">
+            Item Name
+        </label>
+
+        <input
+            class="form-control"
+            type="text"
+            name="item_name"
+            value="{{ item.item_name }}"
+            required
+        >
+
+    </div>
+
+    <div class="mb-3">
+
+        <label class="form-label">
+            Category
+        </label>
+
+        <select
+            class="form-select"
+            name="category"
+        >
+            <option value="Food"
+                {% if item.category == "Food" %}selected{% endif %}>
+                Food
+            </option>
+
+            <option value="Baby"
+                {% if item.category == "Baby" %}selected{% endif %}>
+                Baby
+            </option>
+
+            <option value="Cleaning"
+                {% if item.category == "Cleaning" %}selected{% endif %}>
+                Cleaning
+            </option>
+
+            <option value="Cosmetics"
+                {% if item.category == "Cosmetics" %}selected{% endif %}>
+                Cosmetics
+            </option>
+
+            <option value="Medicine"
+                {% if item.category == "Medicine" %}selected{% endif %}>
+                Medicine
+            </option>
+
+        </select>
+
+    </div>
+
+    <div class="mb-3">
+
+        <label class="form-label">
+            Quantity
+        </label>
+
+        <input
+            class="form-control"
+            type="number"
+            name="quantity"
+            value="{{ item.quantity }}"
+            min="1"
+            required
+        >
+
+    </div>
+
+    <div class="d-flex justify-content-between">
+
+        <a href="/shopping-list"
+        class="btn btn-outline-secondary"
+        >
+            Cancel
+        </a>
+
+        <button
+            type="submit"
+            class="btn btn-success"
+        >
+            Save Changes
+        </button>
+
+    </div>
+
+</form>
+
+{% endblock %}

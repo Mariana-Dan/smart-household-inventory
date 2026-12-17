@@ -1,0 +1,488 @@
+{% extends "layout.html" %}
+
+{% block title %}
+Shopping List
+{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <!-- Page Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <h1 class="mb-0">
+            🛒 Shopping List
+        </h1>
+
+        <div>
+            <a href="{{ url_for('shopping_add') }}" class="btn btn-success me-2">
+                + Add Item
+            </a>
+
+            <a href="{{ url_for('index') }}" class="btn btn-outline-success">
+                ← Back to Inventory
+            </a>
+        </div>
+
+    </div>
+
+
+    <!-- Main Card -->
+    <div class="card shadow-sm">
+
+        <div class="card-header bg-success text-white">
+            Shopping Items
+        </div>
+
+        <div class="card-body">
+
+            {% if shopping_items %}
+
+
+            <!-- ========================= -->
+            <!-- TO BUY -->
+            <!-- ========================= -->
+
+            <h4 class="mb-3">
+                🛒 To Buy
+            </h4>
+
+            <div class="card shadow-sm mb-4">
+
+                <div class="card-body p-0">
+
+                    <table class="table table-hover mb-0">
+
+                        <thead>
+
+                            <tr>
+                                <th>Name</th>
+                                <th>Category</th>
+                                <th>Quantity</th>
+                                <th>Bought</th>
+                                <th>Actions</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            {% for item in shopping_items %}
+
+                                {% if not item.purchased %}
+
+                                <tr>
+
+                                    <td>
+                                        {{ item.item_name }}
+                                    </td>
+
+                                    <td>
+                                        {{ item.category }}
+                                    </td>
+
+                                    <td>
+                                        {{ item.quantity }}
+                                    </td>
+
+                                    <td>
+
+                                        <form
+                                            action="{{ url_for('toggle_shopping', item_id=item.id) }}"
+                                            method="POST"
+                                        >
+
+                                            <input
+                                                type="checkbox"
+                                                onchange="this.form.submit()"
+                                            >
+
+                                        </form>
+
+                                    </td>
+
+                                    <td>
+
+                                        <!-- Edit -->
+                                        <a
+                                            href="{{ url_for('edit_shopping', item_id=item.id) }}"
+                                            class="btn btn-warning btn-sm"
+                                            title="Edit item"
+                                        >
+                                            ✏️
+                                        </a>
+
+                                        <!-- Delete -->
+                                        <form
+                                            action="{{ url_for('delete_shopping', item_id=item.id) }}"
+                                            method="POST"
+                                            class="d-inline"
+                                            onsubmit="return confirm('Delete this item from the shopping list?');"
+                                        >
+
+                                            <button
+                                                type="submit"
+                                                class="btn btn-danger btn-sm"
+                                                title="Delete item"
+                                            >
+                                                🗑️
+                                            </button>
+
+                                        </form>
+
+                                    </td>
+
+                                </tr>
+
+                                {% endif %}
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+
+            <!-- ========================= -->
+            <!-- COMPLETED -->
+            <!-- ========================= -->
+
+            <div class="d-flex justify-content-between align-items-center mb-3">
+
+                <h4 class="mb-0">
+                    ✅ Completed
+                </h4>
+
+            </div>
+
+
+            <div class="card shadow-sm mb-4">
+
+                <div class="card-body p-0">
+
+                    <table class="table table-hover mb-0">
+
+                        <thead>
+
+                            <tr>
+                                <th>Name</th>
+                                <th>Category</th>
+                                <th>Quantity</th>
+                                <th>Bought</th>
+                                <th>Actions</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            {% for item in shopping_items %}
+
+                                {% if item.purchased %}
+
+                                <tr class="table-success">
+
+                                    <td>
+                                        <s>{{ item.item_name }}</s>
+                                    </td>
+
+                                    <td>
+                                        {{ item.category }}
+                                    </td>
+
+                                    <td>
+                                        {{ item.quantity }}
+                                    </td>
+
+                                    <td>
+
+                                        <form
+                                            action="{{ url_for('toggle_shopping', item_id=item.id) }}"
+                                            method="POST"
+                                        >
+
+                                            <input
+                                                type="checkbox"
+                                                onchange="this.form.submit()"
+                                                checked
+                                            >
+
+                                        </form>
+
+                                    </td>
+
+                                    <td>
+
+                                        <!-- Add to Inventory -->
+                                        <button
+                                            type="button"
+                                            class="btn btn-success btn-sm"
+                                            data-bs-toggle="modal"
+                                            data-bs-target="#locationModal{{ item.id }}"
+                                            title="Add to Inventory"
+                                        >
+                                            🏠
+                                        </button>
+
+
+                                        <!-- Edit -->
+                                        <a
+                                            href="{{ url_for('edit_shopping', item_id=item.id) }}"
+                                            class="btn btn-warning btn-sm"
+                                            title="Edit item"
+                                        >
+                                            ✏️
+                                        </a>
+
+
+                                        <!-- Delete -->
+                                        <form
+                                            action="{{ url_for('delete_shopping', item_id=item.id) }}"
+                                            method="POST"
+                                            class="d-inline"
+                                            onsubmit="return confirm('Delete this item from the shopping list?');"
+                                        >
+
+                                            <button
+                                                type="submit"
+                                                class="btn btn-danger btn-sm"
+                                                title="Delete item"
+                                            >
+                                                🗑️
+                                            </button>
+
+                                        </form>
+
+                                    </td>
+
+                                </tr>
+
+                                {% endif %}
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+
+            <!-- ========================= -->
+            <!-- ADD TO INVENTORY MODALS -->
+            <!-- ========================= -->
+
+            {% for item in shopping_items %}
+
+                {% if item.purchased %}
+
+                <div
+                    class="modal fade"
+                    id="locationModal{{ item.id }}"
+                    tabindex="-1"
+                    aria-labelledby="locationModalLabel{{ item.id }}"
+                    aria-hidden="true"
+                >
+
+                    <div class="modal-dialog">
+
+                        <div class="modal-content">
+
+                            <div class="modal-header">
+
+                                <h5
+                                    class="modal-title"
+                                    id="locationModalLabel{{ item.id }}"
+                                >
+                                    Add to Inventory
+                                </h5>
+
+                                <button
+                                    type="button"
+                                    class="btn-close"
+                                    data-bs-dismiss="modal"
+                                    aria-label="Close"
+                                ></button>
+
+                            </div>
+
+
+                            <div class="modal-body">
+
+                                <p>
+                                    Where should
+                                    <strong>{{ item.item_name }}</strong>
+                                    be stored?
+                                </p>
+
+
+                                <form
+                                    action="{{ url_for('add_to_inventory', item_id=item.id) }}"
+                                    method="POST"
+                                >
+
+                                    <!-- Location -->
+
+                                    <div class="mb-3">
+
+                                        <label class="form-label">
+                                            Location
+                                        </label>
+
+                                        <select
+                                            class="form-select"
+                                            name="location"
+                                            required
+                                        >
+
+                                            <option
+                                                value=""
+                                                selected
+                                                disabled
+                                            >
+                                                Select location
+                                            </option>
+
+                                            <option value="Fridge">
+                                                Fridge
+                                            </option>
+
+                                            <option value="Freezer">
+                                                Freezer
+                                            </option>
+
+                                            <option value="Pantry">
+                                                Pantry
+                                            </option>
+
+                                            <option value="Kitchen">
+                                                Kitchen
+                                            </option>
+
+                                            <option value="Bathroom">
+                                                Bathroom
+                                            </option>
+
+                                            <option value="Other">
+                                                Other
+                                            </option>
+
+                                        </select>
+
+                                    </div>
+
+
+                                    <!-- Expiry Date -->
+
+                                    <div class="mb-3">
+
+                                        <label class="form-label">
+                                            Expiry Date
+                                        </label>
+
+                                        <input
+                                            type="date"
+                                            class="form-control"
+                                            name="expiry_date"
+                                        >
+
+                                    </div>
+
+
+                                    <!-- Buttons -->
+
+                                    <div class="text-end">
+
+                                        <button
+                                            type="button"
+                                            class="btn btn-secondary"
+                                            data-bs-dismiss="modal"
+                                        >
+                                            Cancel
+                                        </button>
+
+                                        <button
+                                            type="submit"
+                                            class="btn btn-success"
+                                        >
+                                            Add to Inventory
+                                        </button>
+
+                                    </div>
+
+                                </form>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                {% endif %}
+
+            {% endfor %}
+
+
+            <!-- ========================= -->
+            <!-- CLEAR PURCHASED -->
+            <!-- ========================= -->
+
+            <div class="text-end">
+
+                <form
+                    action="{{ url_for('clear_purchased') }}"
+                    method="POST"
+                    onsubmit="return confirm('Remove all purchased items from the shopping list?');"
+                >
+
+                    <button
+                        type="submit"
+                        class="btn btn-outline-danger"
+                    >
+                        🧹 Clear purchased items
+                    </button>
+
+                </form>
+
+            </div>
+
+
+            {% else %}
+
+
+            <!-- EMPTY STATE -->
+
+            <div class="text-center p-4">
+
+                <h5>
+                    Your shopping list is empty.
+                </h5>
+
+                <a
+                    href="{{ url_for('shopping_add') }}"
+                    class="btn btn-success mt-3"
+                >
+                    + Add Item
+                </a>
+
+            </div>
+
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
